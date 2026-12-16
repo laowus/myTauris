@@ -944,15 +944,19 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-:global(body) {
+:global(html), :global(body), :global(#app) {
+  height: 100%;
   margin: 0;
+  overflow: hidden;
+}
+:global(body) {
   font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
   background: radial-gradient(circle at 20% 0%, #1e293b, #0f172a 60%);
   color: #e2e8f0;
 }
 
 .app {
-  height: 100vh;
+  height: 100%;
   display: flex;
   flex-direction: column;
   padding: 24px clamp(16px, 4vw, 40px) 20px;
@@ -1039,7 +1043,6 @@ onUnmounted(() => {
   gap: 18px;
   flex: 1;
   min-height: 0;
-}
 }
 
 .card {
